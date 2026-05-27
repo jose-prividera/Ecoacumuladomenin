@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
     <style>
         :root {
             --color-principal: #6366f1;
@@ -203,6 +204,8 @@
         let parsedData = null;
         let refreshTimer = null;
         let chartCertEgr, chartResultado, chartFinanciero;
+
+        Chart.register(ChartDataLabels);
 
         // ===================== API KEY (igual que Cheques) =====================
         function getApiKey() {
@@ -518,7 +521,11 @@
                 },
                 options: {
                     responsive: true,
-                    plugins: { legend: { position: 'top', labels: { font: { size: 11 } } }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + formatMoney(ctx.raw) } } },
+                    plugins: {
+                        legend: { position: 'top', labels: { font: { size: 11 } } },
+                        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + formatMoney(ctx.raw) } },
+                        datalabels: { anchor: 'end', align: 'top', formatter: v => abrevMoney(v), font: { size: 9, weight: 'bold' }, color: '#374151' }
+                    },
                     scales: { x: { ticks: { maxRotation: 30, font: { size: 10 } } }, y: { beginAtZero: true, ticks: { callback: v => abrevMoney(v) } } }
                 }
             });
@@ -539,7 +546,11 @@
                 },
                 options: {
                     responsive: true,
-                    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => 'Resultado: ' + formatMoney(ctx.raw) } } },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { label: ctx => 'Resultado: ' + formatMoney(ctx.raw) } },
+                        datalabels: { anchor: 'end', align: 'top', formatter: v => abrevMoney(v), font: { size: 9, weight: 'bold' }, color: '#374151' }
+                    },
                     scales: { x: { ticks: { maxRotation: 30, font: { size: 10 } } }, y: { beginAtZero: true, ticks: { callback: v => abrevMoney(v) } } }
                 }
             });
@@ -560,7 +571,11 @@
                     },
                     options: {
                         responsive: true,
-                        plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => formatMoney(ctx.raw) } } },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: { label: ctx => formatMoney(ctx.raw) } },
+                            datalabels: { anchor: 'end', align: 'top', formatter: v => abrevMoney(v), font: { size: 10, weight: 'bold' }, color: '#374151' }
+                        },
                         scales: { x: { ticks: { font: { size: 11 } } }, y: { beginAtZero: true, ticks: { callback: v => abrevMoney(v) } } }
                     }
                 });
